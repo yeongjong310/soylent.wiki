@@ -1,3 +1,3 @@
 # 스터디
 
-## typescript
+- typescript
