@@ -61,8 +61,38 @@ IconButton.defaultProps = {
 그런데 as로 'div'와 같은 intrinsic string을 입력하면 오류가 발생한다. React.ElementType은 string 과 React.ComponentType의 union 타입이기 때문에 
 ElementType을 사용하면 intrinsic string도 함께 사용할 수 있다. (as 타입을 string으로만 입력했을 때 intrinsicAttribute에 children이 존재하지 않는 다는 오류가 발생하지 않는다. 그 이유는 기술 부채로 남겨둔다.)
 
+## 2. object에서 string을 프로퍼티 키로 사용하기
+
+타입스크립트에서는 object의 프로퍼티 키가 string인 경우 오류를 발생시킨다.
+
+```ts
+Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+No index signature with a parameter of type 'string' was found on type '{}'.ts(7053)
+```
+
+위와 같은 오류가 발생했다면, narrowed type으로 설정하거나 index signature 방법을 사용해 보자.
+
+1. narrowed type이란 우리가 알고있는 유니온을 사용하여 string의 범위를 좁히는 것이다.
+
+2. index signature의 사용방법은 다음과 같다. index의 경우 임의로 어떤 값을 사용해도 된다.
+```ts
+interface objType {
+  [index: string]: boolean;
+}
+```
+## 3. event.target.id와 같이 element의 attribute를 eventListener에서 사용하는 방법
+
+이슈: **Property 'id' does not exist on type 'EventTarget'.ts(2339)**
+
+React.MouseEvent<HTMLAnchorElement, MouseEvent>타입의 target 객체에 개발자가 할당한 element attribute가 없는 문재가 발생한다.
+
+target이 Element type이 아니기 때문에 발생한 이슈로, type assertion을 사용하여 문제를 해결할 수 있다.
+
+ex: ```(e.target as Element).id```
 
 #### reference
 
 1. React.ComponentType: https://flow.org/en/docs/react/types/#toc-react-componenttype
 2. React.ElementType: https://flow.org/en/docs/react/types/#toc-react-elementtype
+3. Object의 string 프로퍼티 키: https://soopdop.github.io/2020/12/01/index-signatures-in-typescript/
+4. event.target.id : https://www.designcise.com/web/tutorial/how-to-fix-property-does-not-exist-on-type-eventtarget-typescript-error
