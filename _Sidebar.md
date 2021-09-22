@@ -1,5 +1,5 @@
 # 스터디
 
-- typescript
+- [typescript](https://github.com/yeongjong310/soylent/wiki/typescript)
 
-- styled component
+- [styled-component](https://github.com/yeongjong310/soylent/wiki/styled-component)
